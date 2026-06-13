@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entertainment Finder · Modern</title>
+    <!-- Google Font & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Leaflet + Routing -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css"
+    />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        background: linear-gradient(145deg, #f0f4fa 0%, #d9e2ef 100%);
+        min-height: 100vh;
+        padding: 2rem 1rem;
+        display: flex;
+        justify-content: center;
+      }
+      .glass-card {
+        max-width: 1300px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 2.5rem;
+        box-shadow:
+          0 25px 50px -12px rgba(0, 0, 0, 0.3),
+          0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+        padding: 2rem 2rem 2.5rem;
+      }
+      h2 {
+        font-weight: 600;
+        font-size: 2.2rem;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #1e2b3a, #2c3e50);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.25rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      h2 i {
+        background: #2c3e50;
+        color: white;
+        padding: 12px;
+        border-radius: 30px;
+        font-size: 1.5rem;
+        box-shadow: 0 10px 20px -5px rgba(0, 80, 200, 0.3);
+      }
+      .sub {
+        color: #2c3e50cc;
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+        border-left: 3px solid #4f9da6;
+        padding-left: 1rem;
+      }
+      .search-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: flex-end;
+        margin-bottom: 2rem;
+      }
+      .input-group {
+        flex: 1 1 160px;
+        min-width: 170px;
+        position: relative;
+      }
+      .input-group label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #1e3c5c;
+        margin-bottom: 4px;
+        margin-left: 6px;
+      }
+      .input-group i {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        color: #4f6f8f;
+        font-size: 1rem;
+        pointer-events: none;
+      }
+      .input-group input {
+        width: 100%;
+        padding: 14px 14px 14px 40px;
+        border: 1.5px solid rgba(255, 255, 255, 0.8);
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 40px;
+        font-size: 0.95rem;
+        outline: none;
+        transition: all 0.2s;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+      }
+      .input-group input:focus {
+        border-color: #4f9da6;
+        background: white;
+        box-shadow: 0 10px 20px -10px rgba(79, 157, 166, 0.4);
+      }
+      .input-group input::placeholder {
+        color: #6b7f8f;
+        font-size: 0.85rem;
+      }
+      .locate-btn {
+        background: white;
+        border: 1.5px solid #cbd5e0;
+        border-radius: 40px;
+        padding: 0 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #1e3c5c;
+        cursor: pointer;
+        transition: all 0.2s;
+        height: 51px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        white-space: nowrap;
+      }
+      .locate-btn:hover {
+        background: #e6f0f5;
+        border-color: #4f9da6;
+      }
+      .search-btn {
+        background: #1e3c5c;
+        border: none;
+        border-radius: 40px;
+        padding: 0 30px;
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.2s;
+        height: 51px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 12px 20px -10px #1e3c5c;
+        border: 1px solid #ffffff40;
+      }
+      .search-btn:hover {
+        background: #143049;
+        transform: scale(1.02);
+      }
+      .suggestions-box {
+        background: white;
+        border-radius: 20px;
+        margin-top: 4px;
+        max-height: 200px;
+        overflow-y: auto;
+        box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.2);
+        position: absolute;
+        width: 100%;
+        z-index: 1000;
+        display: none;
+      }
+      .suggestions-box div {
+        padding: 12px 18px;
+        border-bottom: 1px solid #edf2f7;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+      .suggestions-box div:hover {
+        background: #e6f7ff;
+      }
+      #geminiBox {
+        background: linear-gradient(115deg, #eef8f9, #ffffff);
+        border-radius: 30px;
+        padding: 1.5rem 2rem;
+        margin: 1.5rem 0 1rem;
+        border-left: 6px solid #4f9da6;
+        box-shadow: 0 10px 20px -12px #1e3c5c;
+        font-weight: 400;
+        display: none;
+        align-items: center;
+        gap: 16px;
+        backdrop-filter: blur(4px);
+      }
+      #geminiBox i {
+        font-size: 2.2rem;
+        color: #4f9da6;
+      }
+      #routeInfo {
+        background: #deeaf3;
+        border-radius: 40px;
+        padding: 0.8rem 1.8rem;
+        margin: 1rem 0 1.2rem;
+        display: inline-block;
+        font-weight: 500;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+      #routeInfo a {
+        color: #143049;
+        text-decoration: underline;
+        margin-left: 1rem;
+      }
+      #map {
+        height: 400px;
+        border-radius: 40px;
+        border: 4px solid white;
+        box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.2);
+        margin: 1rem 0 1.8rem;
+      }
+      .table-wrapper {
+        background: white;
+        border-radius: 30px;
+        padding: 1.5rem 1rem;
+        box-shadow:
+          inset 0 2px 8px rgba(0, 0, 0, 0.02),
+          0 10px 20px -10px #8a9bb0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        border-style: hidden;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      th {
+        background: #eef2f6;
+        font-weight: 600;
+        color: #1e3c5c;
+        padding: 16px 12px;
+        font-size: 0.9rem;
+      }
+      td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #dde7f0;
+        background: white;
+      }
+      tr:hover td {
+        background: #f6fbff;
+      }
+      .badge {
+        background: #c1e4e5;
+        color: #11555c;
+        padding: 4px 12px;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: inline-block;
+      }
+      .loading {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(30, 60, 92, 0.2);
+        border-radius: 50%;
+        border-top-color: #1e3c5c;
+        animation: spin 0.7s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .footer-note {
+        margin-top: 2rem;
+        text-align: right;
+        color: #6b7f8f;
+        font-size: 0.8rem;
+      }
+      @media (max-width: 700px) {
+        .glass-card {
+          padding: 1.5rem;
+        }
+        .search-grid {
+          flex-direction: column;
+        }
+        .locate-btn,
+        .search-btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glass-card">
+      <h2>
+        <i class="fas fa-compass"></i>
+        entertainment finder
+      </h2>
+      <div class="sub">✨ smart suggestions · live route · budget aware</div>
+      <!-- SEARCH FORM (enhanced with autocomplete & location) -->
+      <div class="search-grid">
+        <div class="input-group" id="area-group">
+          <label
+            ><i class="far fa-building" style="margin-right: 4px"></i>
+            AREA</label
+          >
+          <i class="fas fa-map-pin"></i>
+          <input
+            type="text"
+            id="area"
+            placeholder="e.g., Anna Nagar"
+            value=""
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="suggestions-box" id="area-suggestions"></div>
+        </div>
+        <div class="input-group">
+          <label><i class="far fa-film"></i> TYPE</label>
+          <i class="fas fa-tag"></i>
+          <input
+            type="text"
+            id="type"
+            placeholder="mall / park / beach"
+            list="type-options"
+            value=""
+            spellcheck="false"
+          />
+          <datalist id="type-options">
+            <option value="mall">🛍️ mall</option>
+            <option value="park">🌳 park</option>
+            <option value="beach">🏖️ beach</option>
+            <option value="cinema">🎬 cinema</option>
+            <option value="museum">🏛️ museum</option>
+            <option value="cafe">☕ cafe</option>
+            <option value="restaurant">🍽️ restaurant</option>
+            <option value="theme park">🎢 theme park</option>
+            <option value="arcade">🕹️ arcade</option>
+            <option value="water park">💧 water park</option>
+          </datalist>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-coins"></i> BUDGET (₹)</label>
+          <i class="fas fa-rupee-sign"></i>
+          <input type="text" id="budget" placeholder="Any" value="" />
+        </div>
+        <div class="input-group" id="userloc-group">
+          <label><i class="fas fa-location-dot"></i> YOUR LOCATION</label>
+          <i class="fas fa-street-view"></i>
+          <input
+            type="text"
+            id="userloc"
+            placeholder="e.g., Choolaimedu"
+            value=""
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="suggestions-box" id="userloc-suggestions"></div>
+        </div>
+        <button class="locate-btn" id="useMyLocation" type="button">
+          <i class="fas fa-crosshairs"></i> Use my location
+        </button>
+        <button class="search-btn" id="searchBtn">
+          <i class="fas fa-search"></i> Explore
+        </button>
+      </div>
+      <!-- GEMINI CARD / dynamic description -->
+      <div id="geminiBox">
+        <i class="fab fa-envira"></i> <span id="geminiText"></span>
+      </div>
+      <div id="routeInfo"></div>
+      <!-- MAP -->
+      <div id="map"></div>
+      <!-- RESULTS TABLE -->
+      <div class="table-wrapper">
+        <table id="resultsTable" style="display: none">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Dist. from you</th>
+              <th>Dist. from area</th>
+              <th>Budget hint</th>
+              <th>Open now</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div
+          id="loadingIndicator"
+          style="text-align: center; padding: 40px; display: none"
+        >
+          <div class="loading"></div>
+          fetching places...
+        </div>
+      </div>
+      <div class="footer-note">
+        <i class="far fa-lightbulb"></i> click on any marker to get route &
+        navigation
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // ----- map init -----
+        let map = L.map("map").setView([13.0827, 80.2707], 12);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "© OpenStreetMap",
+        }).addTo(map);
+        let markers = L.layerGroup().addTo(map);
+        let routeControl = null;
+        let USER_COORD = null;
+
+        // ----- DOM elements -----
+        const areaInput = document.getElementById("area");
+        const userlocInput = document.getElementById("userloc");
+        const typeInput = document.getElementById("type");
+        const budgetInput = document.getElementById("budget");
+        const searchBtn = document.getElementById("searchBtn");
+        const geminiBox = document.getElementById("geminiBox");
+        const routeInfoDiv = document.getElementById("routeInfo");
+        const table = document.getElementById("resultsTable");
+        const tbody = table.querySelector("tbody");
+        const loading = document.getElementById("loadingIndicator");
+        const areaSuggest = document.getElementById("area-suggestions");
+        const userSuggest = document.getElementById("userloc-suggestions");
+
+        // ----- CSRF Token Fix (from cookie) -----
+        function getCookie(name) {
+          let cookieValue = null;
+          if (document.cookie && document.cookie !== "") {
+            const cookies = document.cookie.split(";");
+            for (let i = 0; i < cookies.length; i++) {
+              const cookie = cookies[i].trim();
+              if (cookie.substring(0, name.length + 1) === name + "=") {
+                cookieValue = decodeURIComponent(
+                  cookie.substring(name.length + 1),
+                );
+                break;
+              }
+            }
+          }
+          return cookieValue;
+        }
+
+        function getCSRFToken() {
+          return getCookie("csrftoken") || "";
+        }
+
+        // ----- distance helper -----
+        function distance(lat1, lon1, lat2, lon2) {
+          let R = 6371;
+          let dLat = ((lat2 - lat1) * Math.PI) / 180;
+          let dLon = ((lon2 - lon1) * Math.PI) / 180;
+          let a =
+            Math.sin(dLat / 2) ** 2 +
+            Math.cos((lat1 * Math.PI) / 180) *
+              Math.cos((lat2 * Math.PI) / 180) *
+              Math.sin(dLon / 2) ** 2;
+          return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        }
+
+        // ----- draw route -----
+        function drawRoute(dest) {
+          if (!USER_COORD) return;
+          if (routeControl) map.removeControl(routeControl);
+          routeControl = L.Routing.control({
+            waypoints: [
+              L.latLng(USER_COORD[0], USER_COORD[1]),
+              L.latLng(dest[0], dest[1]),
+            ],
+            routeWhileDragging: false,
+            addWaypoints: false,
+            draggableWaypoints: false,
+            createMarker: () => null,
+          })
+            .on("routesfound", function (e) {
+              let route = e.routes[0];
+              let km = (route.summary.totalDistance / 1000).toFixed(2);
+              let min = Math.round(route.summary.totalTime / 60);
+              routeInfoDiv.innerHTML = `🚶 ${km} km · ⏱️ ${min} min<br>
+            <a target="_blank" href="https://www.google.com/maps/dir/${USER_COORD[0]},${USER_COORD[1]}/${dest[0]},${dest[1]}">
+              <i class="fas fa-map"></i> Navigate in Google Maps
+            </a>`;
+            })
+            .addTo(map);
+        }
+
+        // ----- Gemini Description -----
+        async function geminiDescription(area, type, budget, places) {
+          try {
+            let res = await fetch("/gemini_desc/", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                area,
+                type,
+                budget,
+                places: places.slice(0, 5),
+              }),
+            });
+            let data = await res.json();
+            geminiBox.style.display = "flex";
+            if (data.points && data.points.length > 0) {
+              geminiBox.innerHTML =
+                `<i class="fab fa-envira"></i><ul style="margin:0; padding-left:20px;">` +
+                data.points.map((p) => `<li>${p}</li>`).join("") +
+                `</ul>`;
+            } else {
+              geminiBox.innerHTML = `<i class="fab fa-envira"></i> Showing ${type} places near ${area}`;
+            }
+          } catch (e) {
+            geminiBox.style.display = "flex";
+            geminiBox.innerHTML = `<i class="fab fa-envira"></i> Smart suggestions loaded for ${area}`;
+          }
+        }
+
+        // ----- Autocomplete -----
+        function setupAutocomplete(inputEl, suggestionsEl) {
+          let timeout;
+          inputEl.addEventListener("input", () => {
+            clearTimeout(timeout);
+            let query = inputEl.value.trim();
+            if (query.length < 3) {
+              suggestionsEl.style.display = "none";
+              return;
+            }
+            timeout = setTimeout(async () => {
+              try {
+                let res = await fetch(
+                  `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=5`,
+                  {
+                    headers: { "User-Agent": "EntertainmentFinder/1.0" },
+                  },
+                );
+                let data = await res.json();
+                suggestionsEl.innerHTML = "";
+                data.forEach((place) => {
+                  let div = document.createElement("div");
+                  div.innerText = place.display_name;
+                  div.addEventListener("click", () => {
+                    inputEl.value = place.display_name.split(",")[0];
+                    suggestionsEl.style.display = "none";
+                  });
+                  suggestionsEl.appendChild(div);
+                });
+                suggestionsEl.style.display = "block";
+              } catch {
+                suggestionsEl.style.display = "none";
+              }
+            }, 400);
+          });
+          document.addEventListener("click", (e) => {
+            if (
+              !inputEl.contains(e.target) &&
+              !suggestionsEl.contains(e.target)
+            )
+              suggestionsEl.style.display = "none";
+          });
+        }
+        setupAutocomplete(areaInput, areaSuggest);
+        setupAutocomplete(userlocInput, userSuggest);
+
+        // ----- Use My Location -----
+        document
+          .getElementById("useMyLocation")
+          .addEventListener("click", () => {
+            if (!navigator.geolocation)
+              return alert("Geolocation not supported");
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+              let lat = pos.coords.latitude,
+                lon = pos.coords.longitude;
+              try {
+                let res = await fetch(
+                  `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`,
+                  {
+                    headers: { "User-Agent": "EntertainmentFinder/1.0" },
+                  },
+                );
+                let data = await res.json();
+                let short =
+                  data.address?.suburb ||
+                  data.address?.city_district ||
+                  data.address?.city ||
+                  "Current Location";
+                userlocInput.value = short;
+                USER_COORD = [lat, lon];
+                L.marker(USER_COORD).addTo(markers).bindPopup("You are here");
+                map.setView(USER_COORD, 13);
+              } catch (e) {
+                alert("Could not get address");
+              }
+            });
+          });
+
+        // ==================== MAIN SEARCH ====================
+        async function searchPlaces() {
+          markers.clearLayers();
+          routeInfoDiv.innerHTML = "";
+          geminiBox.style.display = "none";
+          tbody.innerHTML = "";
+
+          let area = areaInput.value.trim();
+          let type = typeInput.value.trim();
+          let budget = budgetInput.value.trim();
+          let userloc = userlocInput.value.trim();
+
+          if (!area || !type || !userloc) {
+            alert("Please fill Area, Type and Your Location");
+            return;
+          }
+
+          loading.style.display = "block";
+          table.style.display = "none";
+          searchBtn.disabled = true;
+
+          try {
+            let formData = new FormData();
+            formData.append("area", area);
+            formData.append("type", type);
+            formData.append("user_location", userloc);
+
+            let res = await fetch("/search_places/", {
+              method: "POST",
+              body: formData,
+              headers: { "X-CSRFToken": getCSRFToken() },
+            });
+
+            let data = await res.json();
+
+            if (data.error) {
+              alert(data.error);
+              return;
+            }
+
+            let areaCoord = [data.area.lat, data.area.lon];
+            let userCoord = [data.user.lat, data.user.lon];
+            USER_COORD = userCoord;
+
+            map.setView(areaCoord, 13);
+            L.marker(userCoord).addTo(markers).bindPopup("Your location");
+            L.marker(areaCoord).addTo(markers).bindPopup("Search area");
+
+            let placesList = [];
+            data.places.forEach((p) => {
+              let lat = p.lat;
+              let lon = p.lon;
+              let name = p.name || "Unnamed Place";
+              let distUser = distance(userCoord[0], userCoord[1], lat, lon);
+              let distArea = distance(areaCoord[0], areaCoord[1], lat, lon);
+              let est = "₹0–500";
+              if (type.toLowerCase().includes("mall")) est = "₹500–2000";
+              else if (type.toLowerCase().includes("park")) est = "₹0–100";
+
+              placesList.push({ name, lat, lon });
+
+              let marker = L.marker([lat, lon])
+                .addTo(markers)
+                .bindPopup(`<b>${name}</b><br>Click for route`);
+              marker.on("click", () => drawRoute([lat, lon]));
+
+              let openBadge =
+                p.opening_hours === "Unknown" ? "🟢 maybe" : "🟢 open";
+
+              tbody.innerHTML += `
+            <tr>
+              <td>${name}</td>
+              <td>${distUser.toFixed(2)} km</td>
+              <td>${distArea.toFixed(2)} km</td>
+              <td class="badge">${est}</td>
+              <td>${openBadge}</td>
+            </tr>`;
+            });
+
+            if (placesList.length === 0) {
+              alert("No places found in this area.");
+            } else {
+              table.style.display = "table";
+              geminiDescription(area, type, budget, placesList);
+            }
+          } catch (err) {
+            console.error(err);
+            alert("Error during search. Please try again.");
+          } finally {
+            loading.style.display = "none";
+            searchBtn.disabled = false;
+          }
+        }
+
+        searchBtn.addEventListener("click", searchPlaces);
+
+        // Enter key support
+        [areaInput, userlocInput, typeInput, budgetInput].forEach((input) => {
+          input.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") searchPlaces();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

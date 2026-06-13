@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <title>Supermarket</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Amatic+SC:400,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/open-iconic-bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/animate.css">
+    
+    <link rel="stylesheet" href="/static/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="/static/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="/static/css/magnific-popup.css">
+
+    <link rel="stylesheet" href="/static/css/aos.css">
+
+    <link rel="stylesheet" href="/static/css/ionicons.min.css">
+
+    <link rel="stylesheet" href="/static/css/bootstrap-datepicker.css">
+    <link rel="stylesheet" href="/static/css/jquery.timepicker.css">
+
+    
+    <link rel="stylesheet" href="/static/css/flaticon.css">
+    <link rel="stylesheet" href="/static/css/icomoon.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+  </head>
+  <body class="goto-here">
+		<div class="py-1 bg-primary">
+    	<div class="container">
+    		<div class="row no-gutters d-flex align-items-start align-items-center px-md-0">
+	    		<div class="col-lg-12 d-block">
+		    		
+				    </div>
+			    </div>
+		    </div>
+		  </div>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+	    <div class="container">
+	      <a class="navbar-brand" href="index.html">Vegefoods</a>
+	      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+	        <span class="oi oi-menu"></span> Menu
+	      </button>
+        {% if user.is_authenticated %}
+	      <div class="collapse navbar-collapse" id="ftco-nav">
+	        <ul class="navbar-nav ml-auto">
+	          
+	         
+            
+                <li class="nav-item">
+                  <a class="nav-link text-white" href="{% url 'users-home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link text-white" href="{% url 'users-profile' %}">Profile</a>
+                </li>
+                {% comment %} <li class="nav-item">
+                  <a class="nav-link" href="{% url 'Metrics_report' %}">Report</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'cyber' %}">Model </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'Database' %}">Database </a>
+                </li> {% endcomment %}
+                <li class="nav-item">
+                  <a class="nav-link text-white" href="{% url 'logout_view' %}">Logout </a>
+                </li>
+                
+                {% else %}
+              <li class="nav-item">
+                <a class="nav-link text-white" href="{% url 'login' %}">Login</a>
+              </li>
+              {% endif %}
+              </ul>
+	      </div>
+	    </div>
+	  </nav>
+    <!-- END nav -->
+
+    <section id="home-section" class="hero">
+		  <div class="home-slider owl-carousel">
+	      <div class="slider-item" style="background-image: url(/static/images/bg_1.jpg);">
+	      	<div class="overlay"></div>
+	        <div class="container">
+	          <div class="row slider-text justify-content-center align-items-center" data-scrollax-parent="true">
+
+	            <div class="col-md-12 ftco-animate text-center">
+	              <h1 class="mb-2">We serve Fresh Vegestables &amp; Fruits</h1>
+	              <h2 class="subheading mb-4">We deliver organic vegetables &amp; fruits</h2>
+                {% if user.is_authenticated %}
+                <p><a href="#" class="btn btn-primary">View Details</a></p>
+                {% else %}
+	              <p><a href="{% url 'login' %}" class="btn btn-primary">Login</a></p>
+                {% endif %}
+	            </div>
+
+	          </div>
+	        </div>
+	      </div>
+
+	      <div class="slider-item" style="background-image: url(/static/images/bg_2.jpg);">
+	      	<div class="overlay"></div>
+	        <div class="container">
+	          <div class="row slider-text justify-content-center align-items-center" data-scrollax-parent="true">
+
+	            <div class="col-sm-12 ftco-animate text-center">
+	              <h1 class="mb-2">100% Fresh &amp; Organic Foods</h1>
+	              <h2 class="subheading mb-4">We deliver organic vegetables &amp; fruits</h2>
+                {% if user.is_authenticated %}
+                <p><a href="#" class="btn btn-primary">View Details</a></p>
+                {% else %}
+	              <p><a href="{% url 'login' %}" class="btn btn-primary">Login</a></p>
+                {% endif %}
+	            </div>
+
+	          </div>
+	        </div>
+	      </div>
+	    </div>
+    </section>
+    {% if user.is_authenticated %}
+    <section class="ftco-section">
+			<div class="container">
+				<div class="row no-gutters ftco-services">
+          <div class="col-md-3 text-center d-flex align-self-stretch ftco-animate">
+            <div class="media block-6 services mb-md-0 mb-4">
+              <div class="icon bg-color-1 active d-flex justify-content-center align-items-center mb-2">
+            		<span class="flaticon-shipped"></span>
+              </div>
+              <div class="media-body">
+                <h3 class="heading">Free Shipping</h3>
+                <span>On order over $100</span>
+              </div>
+            </div>      
+          </div>
+          <div class="col-md-3 text-center d-flex align-self-stretch ftco-animate">
+            <div class="media block-6 services mb-md-0 mb-4">
+              <div class="icon bg-color-2 d-flex justify-content-center align-items-center mb-2">
+            		<span class="flaticon-diet"></span>
+              </div>
+              <div class="media-body">
+                <h3 class="heading">Always Fresh</h3>
+                <span>Product well package</span>
+              </div>
+            </div>    
+          </div>
+          <div class="col-md-3 text-center d-flex align-self-stretch ftco-animate">
+            <div class="media block-6 services mb-md-0 mb-4">
+              <div class="icon bg-color-3 d-flex justify-content-center align-items-center mb-2">
+            		<span class="flaticon-award"></span>
+              </div>
+              <div class="media-body">
+                <h3 class="heading">Superior Quality</h3>
+                <span>Quality Products</span>
+              </div>
+            </div>      
+          </div>
+          <div class="col-md-3 text-center d-flex align-self-stretch ftco-animate">
+            <div class="media block-6 services mb-md-0 mb-4">
+              <div class="icon bg-color-4 d-flex justify-content-center align-items-center mb-2">
+            		<span class="flaticon-customer-service"></span>
+              </div>
+              <div class="media-body">
+                <h3 class="heading">Support</h3>
+                <span>24/7 Support</span>
+              </div>
+            </div>      
+          </div>
+        </div>
+			</div>
+		</section>
+
+		<section class="ftco-section ftco-category ftco-no-pt">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-8">
+						<div class="row">
+							<div class="col-md-6 order-md-last align-items-stretch d-flex">
+								<div class="category-wrap-2 ftco-animate img align-self-stretch d-flex" style="background-image: url(/static/images/category.jpg);">
+									<div class="text text-center">
+										<h2>Vegetables</h2>
+										<p>Protect the health of every home</p>
+										<p><a href="#" class="btn btn-primary">Shop now</a></p>
+									</div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="category-wrap ftco-animate img mb-4 d-flex align-items-end" style="background-image: url(/static/images/category-1.jpg);">
+									<div class="text px-3 py-1">
+										<h2 class="mb-0"><a href="#">Fruits</a></h2>
+									</div>
+								</div>
+								<div class="category-wrap ftco-animate img d-flex align-items-end" style="background-image: url(/static/images/category-2.jpg);">
+									<div class="text px-3 py-1">
+										<h2 class="mb-0"><a href="#">Vegetables</a></h2>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-md-4">
+						<div class="category-wrap ftco-animate img mb-4 d-flex align-items-end" style="background-image: url(/static/images/category-3.jpg);">
+							<div class="text px-3 py-1">
+								<h2 class="mb-0"><a href="#">Juices</a></h2>
+							</div>		
+						</div>
+						<div class="category-wrap ftco-animate img d-flex align-items-end" style="background-image: url(/static/images/category-4.jpg);">
+							<div class="text px-3 py-1">
+								<h2 class="mb-0"><a href="#">Dried</a></h2>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+    <section class="ftco-section">
+    	<div class="container">
+				<div class="row justify-content-center mb-3 pb-3">
+          <div class="col-md-12 heading-section text-center ftco-animate">
+          	<span class="subheading">Featured Products</span>
+            <h2 class="mb-4">Our Products</h2>
+            <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</p>
+          </div>
+        </div>   		
+    	</div>
+    	<div class="container">
+    		<div class="row">
+    			<div class="col-md-6 col-lg-3 ftco-animate">
+    				<div class="product">
+    					<a href="#" class="img-prod"><img class="img-fluid" src="/static/images/product-1.jpg" alt="Colorlib Template">
+    						<span class="status">30%</span>
+    						<div class="overlay"></div>
+    					</a>
+    					<div class="text py-3 pb-4 px-3 text-center">
+    						<h3><a href="#">Bell Pepper</a></h3>
+    						<div class="d-flex">
+    							<div class="pricing">
+		    						<p class="price"><span class="mr-2 price-dc">$120.00</span><span class="price-sale">$80.00</span></p>
+		    					</div>
+	    					</div>
+	    					<div class="bottom-area d-flex px-3">
+	    						<div class="m-auto d-flex">
+	    							<a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+	    								<span><i class="ion-ios-menu"></i></span>
+	    							</a>
+	    							<a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1">
+	    								<span><i class="ion-ios-cart"></i></span>
+	    							</a>
+	    							<a href="#" class="heart d-flex justify-content-center align-items-center ">
+	    								<span><i class="ion-ios-heart"></i></span>
+	    							</a>
+    							</div>
+    						</div>
+    					</div>
+    				</div>
+    			</div>
+    			<div class="col-md-6 col-lg-3 ftco-animate">
+    				<div class="product">
+    					<a href="#" class="img-prod"><img class="img-fluid" src="/static/images/product-2.jpg" alt="Colorlib Template">
+    						<div class="overlay"></div>
+    					</a>
+    					<div class="text py-3 pb-4 px-3 text-center">
+    						<h3><a href="#">Strawberry</a></h3>
+    						<div class="d-flex">
+    							<div class="pricing">
+		    						<p class="price"><span>$120.00</span></p>
+		    					</div>
+	    					</div>
+    						<div class="bottom-area d-flex px-3">
+	    						<div class="m-auto d-flex">
+	    							<a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+	    								<span><i class="ion-ios-menu"></i></span>
+	    							</a>
+	    							<a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1">
+	    								<span><i class="ion-ios-cart"></i></span>
+	    							</a>
+	    							<a href="#" class="heart d-flex justify-content-center align-items-center ">
+	    								<span><i class="ion-ios-heart"></i></span>
+	    							</a>
+    							</div>
+    						</div>
+    					</div>
+    				</div>
+    			</div>
+    			<div class="col-md-6 col-lg-3 ftco-animate">
+    				<div class="product">
+    					<a href="#" class="img-prod"><img class="img-fluid" src="/static/images/product-3.jpg" alt="Colorlib Template">
+	    					<div class="overlay"></div>
+	    				</a>
+    					<div class="text py-3 pb-4 px-3 text-center">
+    						<h3><a href="#">Green Beans</a></h3>
+    						<div class="d-flex">
+    							<div class="pricing">
+		    						<p class="price"><span>$120.00</span></p>
+		    					</div>
+	    					</div>
+    						<div class="bottom-area d-flex px-3">
+	    						<div class="m-auto d-flex">
+	    							<a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+	    								<span><i class="ion-ios-menu"></i></span>
+	    							</a>
+	    							<a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1">
+	    								<span><i class="ion-ios-cart"></i></span>
+	    							</a>
+	    							<a href="#" class="heart d-flex justify-content-center align-items-center ">
+	    								<span><i class="ion-ios-heart"></i></span>
+	    							</a>
+    							</div>
+    						</div>
+    					</div>
+    				</div>
+    			</div>
+    			<div class="col-md-6 col-lg-3 ftco-animate">
+    				<div class="product">
+    					<a href="#" class="img-prod"><img class="img-fluid" src="/static/images/product-4.jpg" alt="Colorlib Template">
+    						<div class="overlay"></div>
+    					</a>
+    					<div class="text py-3 pb-4 px-3 text-center">
+    						<h3><a href="#">Purple Cabbage</a></h3>
+    						<div class="d-flex">
+    							<div class="pricing">
+		    						<p class="price"><span>$120.00</span></p>
+		    					</div>
+	    					</div>
+    						<div class="bottom-area d-flex px-3">
+	    						<div class="m-auto d-flex">
+	    							<a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+	    								<span><i class="ion-ios-menu"></i></span>
+	    							</a>
+	    							<a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1">
+	    								<span><i class="ion-ios-cart"></i></span>
+	    							</a>
+	    							<a href="#" class="heart d-flex justify-content-center align-items-center ">
+	    								<span><i class="ion-ios-heart"></i></span>
+	    							</a>
+    							</div>
+    						</div>
+    					</div>
+    				</div>
+    			</div>
+
+
+    			<div class="col-md-6 col-lg-3 ftco-animate">
+    				<div class="product">
+    					<a href="#" class="img-prod"><img class="img-fluid" src="/static/images/product-5.jpg" alt="Colorlib Template">
+    						<span class="status">30%</span>
+    						<div class="overlay"></div>
+    					</a>
+    					<div class="text py-3 pb-4 px-3 text-center">
+    						<h3><a href="#">Tomatoe</a></h3>
+    						<div class="d-flex">
+    							<div class="pricing">
+		    						<p class="price"><span class="mr-2 price-dc">$120.00</span><span class="price-sale">$80.00</span></p>
+		    					</div>
+	    					</div>
+	    					<div class="bottom-area d-flex px-3">
+	    						<div class="m-auto d-flex">
+	    							<a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+	    								<span><i class="ion-ios-menu"></i></span>
+	    							</a>
+	    							<a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1">
+	    								<span><i class="ion-ios-cart"></i></span>
+	    							</a>
+	    							<a href="#" class="heart d-flex justify-content-center align-items-center ">
+	    								<span><i class="ion-ios-heart"></i></span>
+	    							</a>
+    							</div>
+    						</div>
+    					</div>
+    				</div>
+    			</div>
+    			<div class="col-md-6 col-lg-3 ftco-animate">
+    				<div class="product">
+    					<a href="#" class="img-prod"><img class="img-fluid" src="/static/images/product-6.jpg" alt="Colorlib Template">
+    						<div class="overlay"></div>
+    					</a>
+    					<div class="text py-3 pb-4 px-3 text-center">
+    						<h3><a href="#">Brocolli</a></h3>
+    						<div class="d-flex">
+    							<div class="pricing">
+		    						<p class="price"><span>$120.00</span></p>
+		    					</div>
+	    					</div>
+    						<div class="bottom-area d-flex px-3">
+	    						<div class="m-auto d-flex">
+	    							<a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+	    								<span><i class="ion-ios-menu"></i></span>
+	    							</a>
+	    							<a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1">
+	    								<span><i class="ion-ios-cart"></i></span>
+	    							</a>
+	    							<a href="#" class="heart d-flex justify-content-center align-items-center ">
+	    								<span><i class="ion-ios-heart"></i></span>
+	    							</a>
+    							</div>
+    						</div>
+    					</div>
+    				</div>
+    			</div>
+    			<div class="col-md-6 col-lg-3 ftco-animate">
+    				<div class="product">
+    					<a href="#" class="img-prod"><img class="img-fluid" src="/static/images/product-7.jpg" alt="Colorlib Template">
+	    					<div class="overlay"></div>
+	    				</a>
+    					<div class="text py-3 pb-4 px-3 text-center">
+    						<h3><a href="#">Carrots</a></h3>
+    						<div class="d-flex">
+    							<div class="pricing">
+		    						<p class="price"><span>$120.00</span></p>
+		    					</div>
+	    					</div>
+    						<div class="bottom-area d-flex px-3">
+	    						<div class="m-auto d-flex">
+	    							<a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+	    								<span><i class="ion-ios-menu"></i></span>
+	    							</a>
+	    							<a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1">
+	    								<span><i class="ion-ios-cart"></i></span>
+	    							</a>
+	    							<a href="#" class="heart d-flex justify-content-center align-items-center ">
+	    								<span><i class="ion-ios-heart"></i></span>
+	    							</a>
+    							</div>
+    						</div>
+    					</div>
+    				</div>
+    			</div>
+    			<div class="col-md-6 col-lg-3 ftco-animate">
+    				<div class="product">
+    					<a href="#" class="img-prod"><img class="img-fluid" src="/static/images/product-8.jpg" alt="Colorlib Template">
+    						<div class="overlay"></div>
+    					</a>
+    					<div class="text py-3 pb-4 px-3 text-center">
+    						<h3><a href="#">Fruit Juice</a></h3>
+    						<div class="d-flex">
+    							<div class="pricing">
+		    						<p class="price"><span>$120.00</span></p>
+		    					</div>
+	    					</div>
+    						<div class="bottom-area d-flex px-3">
+	    						<div class="m-auto d-flex">
+	    							<a href="#" class="add-to-cart d-flex justify-content-center align-items-center text-center">
+	    								<span><i class="ion-ios-menu"></i></span>
+	    							</a>
+	    							<a href="#" class="buy-now d-flex justify-content-center align-items-center mx-1">
+	    								<span><i class="ion-ios-cart"></i></span>
+	    							</a>
+	    							<a href="#" class="heart d-flex justify-content-center align-items-center ">
+	    								<span><i class="ion-ios-heart"></i></span>
+	    							</a>
+    							</div>
+    						</div>
+    					</div>
+    				</div>
+    			</div>
+    		</div>
+    	</div>
+    </section>
+		
+		<section class="ftco-section img" style="background-image: url(/static/images/bg_3.jpg);">
+    	<div class="container">
+				<div class="row justify-content-end">
+          <div class="col-md-6 heading-section ftco-animate deal-of-the-day ftco-animate">
+          	<span class="subheading">Best Price For You</span>
+            <h2 class="mb-4">Deal of the day</h2>
+            <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</p>
+            <h3><a href="#">Spinach</a></h3>
+            <span class="price">$10 <a href="#">now $5 only</a></span>
+            <div id="timer" class="d-flex mt-5">
+						  <div class="time" id="days"></div>
+						  <div class="time pl-3" id="hours"></div>
+						  <div class="time pl-3" id="minutes"></div>
+						  <div class="time pl-3" id="seconds"></div>
+						</div>
+          </div>
+        </div>   		
+    	</div>
+    </section>
+
+   <section class="ftco-section testimony-section">
+  <div class="container">
+    <div class="row justify-content-center mb-5 pb-3">
+      <div class="col-md-7 heading-section ftco-animate text-center">
+        <span class="subheading">Customer Experience</span>
+        <h2 class="mb-4">What People Love About Our Supermarket</h2>
+        <p>Discover why shoppers choose us for fresh products, quality service, and a seamless shopping experience every day.</p>
+      </div>
+    </div>
+    <div class="row ftco-animate">
+      <div class="col-md-12">
+        <div class="carousel-testimony owl-carousel">
+          <div class="item">
+            <div class="testimony-wrap p-4 pb-5">
+              <div class="user-img mb-5" style="background-image: url(https://etimg.etb2bimg.com/photo/101674563.cms)">
+                <span class="quote d-flex align-items-center justify-content-center">
+                  <i class="icon-quote-left"></i>
+                </span>
+              </div>
+              <div class="text text-center">
+                <p class="mb-5 pl-4 line">The variety of fresh produce and pantry staples makes shopping here convenient and enjoyable. Everything I need is always available.</p>
+                <p class="name">Verified Shopper</p>
+                <span class="position">Daily Visitor</span>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <div class="testimony-wrap p-4 pb-5">
+              <div class="user-img mb-5" style="background-image: url(https://i.guim.co.uk/img/media/fa92764b4219fe650a0cc7359b47a27026eb2f7c/0_242_7261_4359/master/7261.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=6803e9f87b58d0009076375b48842f4b)">
+                <span class="quote d-flex align-items-center justify-content-center">
+                  <i class="icon-quote-left"></i>
+                </span>
+              </div>
+              <div class="text text-center">
+                <p class="mb-5 pl-4 line">Clean aisles, helpful staff, and quality goods. I love how easy it is to find what I need quickly during my weekly grocery runs.</p>
+                <p class="name">Verified Shopper</p>
+                <span class="position">Weekly Customer</span>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <div class="testimony-wrap p-4 pb-5">
+              <div class="user-img mb-5" style="background-image: url(https://www.grxstatic.com/4f3rgqwzdznj/3OXVYEu6riSLXIHbwhjJWs/6b2da4894c972fd8d1e668e4d64a86b3/woman_at_grocery_store_1589458067.jpg?format=pjpg&auto=webp&width=704)">
+                <span class="quote d-flex align-items-center justify-content-center">
+                  <i class="icon-quote-left"></i>
+                </span>
+              </div>
+              <div class="text text-center">
+                <p class="mb-5 pl-4 line">Excellent customer service and a wide range of products. The supermarket layout is smart and makes the experience smooth.</p>
+                <p class="name">Verified Shopper</p>
+                <span class="position">Regular Visitor</span>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <div class="testimony-wrap p-4 pb-5">
+              <div class="user-img mb-5" style="background-image: url(https://upload.wikimedia.org/wikipedia/commons/c/c3/SAS_Supermarket_-_interior-_4.jpg)">
+                <span class="quote d-flex align-items-center justify-content-center">
+                  <i class="icon-quote-left"></i>
+                </span>
+              </div>
+              <div class="text text-center">
+                <p class="mb-5 pl-4 line">From fresh fruits to household goods, I always find what I need. Their discounts and seasonal offers are an added bonus!</p>
+                <p class="name">Verified Shopper</p>
+                <span class="position">Loyal Customer</span>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <div class="testimony-wrap p-4 pb-5">
+              <div class="user-img mb-5" style="background-image: url(https://plus.unsplash.com/premium_photo-1661381007965-b21e0fb0681b?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fHN1cGVybWFya2V0fGVufDB8fDB8fHww)">
+                <span class="quote d-flex align-items-center justify-content-center">
+                  <i class="icon-quote-left"></i>
+                </span>
+              </div>
+              <div class="text text-center">
+                <p class="mb-5 pl-4 line">It’s always a pleasure shopping here. The billing is fast, and the ambience is family-friendly. Great for quick trips and bulk shopping alike.</p>
+                <p class="name">Verified Shopper</p>
+                <span class="position">Happy Buyer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <hr>
+    {% endif %}
+
+    
+  
+
+  <!-- loader -->
+  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+
+
+  <script src="/static/js/jquery.min.js"></script>
+  <script src="/static/js/jquery-migrate-3.0.1.min.js"></script>
+  <script src="/static/js/popper.min.js"></script>
+  <script src="/static/js/bootstrap.min.js"></script>
+  <script src="/static/js/jquery.easing.1.3.js"></script>
+  <script src="/static/js/jquery.waypoints.min.js"></script>
+  <script src="/static/js/jquery.stellar.min.js"></script>
+  <script src="/static/js/owl.carousel.min.js"></script>
+  <script src="/static/js/jquery.magnific-popup.min.js"></script>
+  <script src="/static/js/aos.js"></script>
+  <script src="/static/js/jquery.animateNumber.min.js"></script>
+  <script src="/static/js/bootstrap-datepicker.js"></script>
+  <script src="/static/js/scrollax.min.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+  <script src="/static/js/google-map.js"></script>
+  <script src="/static/js/main.js"></script>
+    
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatbot with Voice Input</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.9/tailwind.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+  <style>
+    #chat-circle {
+      position: fixed;
+      bottom: 40px;
+      right: 50px;
+      background: linear-gradient(90deg, #5ee66a, #9be9b5);
+      width: 80px;
+      height: 80px;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      color: white;
+      padding: 28px;
+      cursor: pointer;
+      box-shadow: 0px 3px 16px rgba(255, 255, 255, 0.6);
+    }
+
+    .chat-box {
+      display: none;
+      position: fixed;
+      right: 30px;
+      bottom: 10px;
+      width: 350px;
+      max-height: 500px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0px 0px 15px rgba(88, 202, 94, 0.3);
+      z-index: 1000;
+    }
+
+    .chat-box-header {
+      background: linear-gradient(45deg, #46df28, #d6f7d6);
+      color: #fff;
+      padding: 15px;
+      font-size: 18px;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .chat-box-body {
+      padding: 10px;
+      height: 300px;
+      overflow-y: auto;
+      background: #f5f5f5;
+    }
+
+    .chat-input {
+      display: flex;
+      flex-wrap: wrap;
+      border-top: 1px solid #ddd;
+      align-items: center;
+      padding: 5px;
+    }
+
+    #chat-input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+    }
+
+    .chat-submit {
+      background: none;
+      border: none;
+      padding: 0 10px;
+      cursor: pointer;
+      color: #000;
+    }
+
+    .chat-msg {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .chat-msg.self {
+      flex-direction: row-reverse;
+    }
+
+    .chat-msg .msg-avatar img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .chat-msg .cm-msg-text {
+      max-width: 70%;
+      background: #e5e5ea;
+      padding: 10px;
+      border-radius: 10px;
+      margin: 0 10px;
+    }
+
+    .chat-msg.self .cm-msg-text {
+      background: #000;
+      color: #fff;
+    }
+
+    #voice-btn {
+      color: red;
+      font-size: 20px;
+      padding: 0 10px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    #recognizing-status {
+      display: none;
+      margin-left: 10px;
+      background: #333;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    #voice-lang {
+      margin: 5px 10px 5px 0;
+      padding: 5px;
+      border-radius: 5px;
+      border: 1px solid #999;
+      background: #f8f9fa;
+      color: #333;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+{% if user.is_authenticated %}
+  <div id="chat-circle">
+    <i class="material-icons">chat</i>
+  </div>
+
+  <div class="chat-box">
+    <div class="chat-box-header">
+      Your ChatBot
+      <span class="float-right chat-box-toggle" style="cursor:pointer;"><i class="material-icons">close</i></span>
+    </div>
+    <div class="chat-box-body chat-logs"></div>
+
+    <div style="padding: 10px 10px 0 10px;">
+      <select id="voice-lang"></select>
+      <span id="recognizing-status">Recognizing...</span>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="chat-input" placeholder="Send a message...">
+      <button class="chat-submit" id="chat-submit"><i class="material-icons">send</i></button>
+      <button id="voice-btn" title="Start voice input"><i class="fas fa-microphone"></i></button>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  let INDEX = 0;
+  let loadedVoices = [];
+
+  $('#chat-circle').click(() => $('.chat-box').fadeIn());
+  $('.chat-box-toggle').click(() => $('.chat-box').fadeOut());
+
+  // ✅ Updated to auto-translate all input to English before backend
+  $('#chat-submit').click(function (e) {
+    e.preventDefault();
+    const originalMsg = $('#chat-input').val().trim();
+    if (originalMsg === '') return;
+
+    generate_message(originalMsg, 'self');
+
+    const selectedLang = $('#voice-lang').val(); // for response TTS
+
+    translateText(originalMsg, 'en').then(translatedToEnglish => {
+      sendToBackend(translatedToEnglish, originalMsg, selectedLang);
+    });
+  });
+
+  function sendToBackend(translatedText, originalText, selectedLang) {
+    $.ajax({
+      type: 'POST',
+      url: "{% url 'chatbot' %}",
+      data: {
+        question: translatedText,
+        csrfmiddlewaretoken: '{{ csrf_token }}'
+      },
+      success: function (response) {
+        const botReply = response.response;
+        const targetLang = selectedLang.split('-')[0];
+
+        if (targetLang !== 'en') {
+          translateText(botReply, targetLang).then(translated => {
+            generate_message(translated, 'user');
+            speakText(translated, selectedLang);
+          });
+        } else {
+          generate_message(botReply, 'user');
+          speakText(botReply, selectedLang);
+        }
+      },
+      error: function () {
+        generate_message("Error: could not reach server.", 'user');
+      }
+    });
+  }
+
+  function generate_message(msg, type) {
+    INDEX++;
+    const str = `
+      <div class="chat-msg ${type}">
+        <div class="msg-avatar">
+          <img src="${type === 'self' ? 'https://i.ibb.co/F6k9MHZ/user.png' : 'https://i.ibb.co/fydLJGm/bot.png'}">
+        </div>
+        <div class="cm-msg-text">${msg}</div>
+      </div>`;
+    $('.chat-logs').append(str);
+    $('#chat-input').val('');
+    $('.chat-box-body').scrollTop($('.chat-box-body')[0].scrollHeight);
+  }
+
+  const voiceBtn = document.getElementById('voice-btn');
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = 'en-US';
+  recognition.interimResults = false;
+  recognition.continuous = false;
+
+  voiceBtn.addEventListener('click', () => {
+    document.getElementById('recognizing-status').style.display = 'inline-block';
+    recognition.start();
+  });
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    $('#chat-input').val(transcript);
+    $('#chat-submit').click();
+    document.getElementById('recognizing-status').style.display = 'none';
+  };
+
+  recognition.onerror = (event) => {
+    alert('Voice recognition error: ' + event.error);
+    document.getElementById('recognizing-status').style.display = 'none';
+  };
+
+  recognition.onend = () => {
+    document.getElementById('recognizing-status').style.display = 'none';
+  };
+
+  function speakText(text, lang) {
+    const voice = loadedVoices.find(v => v.lang === lang);
+    if (voice) {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.voice = voice;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    } else {
+      const ttsURL = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=${lang}&client=tw-ob`;
+      const audio = new Audio(ttsURL);
+      audio.play();
+    }
+  }
+
+  function translateText(text, targetLang) {
+    return fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`)
+      .then(res => res.json())
+      .then(data => data[0].map(d => d[0]).join(' '))
+      .catch(() => text);
+  }
+
+  function populateVoices() {
+    loadedVoices = speechSynthesis.getVoices();
+    const select = document.getElementById('voice-lang');
+    select.innerHTML = '';
+
+    const fallbackLanguages = [
+      { lang: 'hi-IN', name: 'Hindi' },
+      { lang: 'ta-IN', name: 'Tamil' },
+      { lang: 'te-IN', name: 'Telugu' },
+      { lang: 'kn-IN', name: 'Kannada' },
+      { lang: 'ml-IN', name: 'Malayalam' },
+      { lang: 'bn-IN', name: 'Bengali' },
+      { lang: 'gu-IN', name: 'Gujarati' },
+      { lang: 'pa-IN', name: 'Punjabi' },
+      { lang: 'mr-IN', name: 'Marathi' },
+      { lang: 'ur-IN', name: 'Urdu' }
+    ];
+
+    loadedVoices.forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v.lang;
+      opt.textContent = `${v.name} (${v.lang})`;
+      select.appendChild(opt);
+    });
+
+    fallbackLanguages.forEach(fb => {
+      if (!loadedVoices.find(v => v.lang === fb.lang)) {
+        const opt = document.createElement('option');
+        opt.value = fb.lang;
+        opt.textContent = `${fb.name} (${fb.lang})`;
+        select.appendChild(opt);
+      }
+    });
+
+    const defaultVoice = loadedVoices.find(v => v.lang === 'en-US');
+    select.value = defaultVoice ? defaultVoice.lang : 'en-US';
+  }
+
+  if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+  }
+</script>
+</body>
+</html>
